@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030914;color:#8ceaff;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;
+}
+header{
+ padding:25px 10px;border-bottom:1px solid #164c68;
+ letter-spacing:5px;font-size:23px;
+}
+#status{font-size:12px;color:#ff6565;margin-top:12px}
+.core{
+ width:220px;height:220px;margin:65px auto 35px;
+ border:2px solid #22cfff;border-radius:50%;
+ display:grid;place-items:center;
+ box-shadow:0 0 25px #00bfff,inset 0 0 30px #006b9c;
+ animation:glow 3s infinite;
+}
+.inner{
+ width:155px;height:155px;border:2px solid #69eaff;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:23px;letter-spacing:3px;
+}
+@keyframes glow{
+ 50%{box-shadow:0 0 50px #00cfff,inset 0 0 40px #007da8}
+}
+button{
+ background:#071d30;color:#7deaff;
+ border:1px solid #20cfff;border-radius:25px;
+ padding:14px 23px;margin:8px;font-size:15px;
+}
+button:active{background:#07516a}
+#response{
+ margin:25px auto;padding:20px;width:88%;
+ min-height:65px;border:1px solid #164e68;
+ border-radius:12px;line-height:1.7;
+}
+input{
+ background:#081522;color:white;border:1px solid #1685a8;
+ border-radius:20px;padding:14px;width:65%;
+}
+footer{margin:40px;font-size:10px;color:#47788c}
+</style>
+</head>
+<body>
+
+<header>
+ J.A.R.V.I.S.
+ <div id="status">● SYSTEM OFFLINE</div>
+</header>
+
+<div class="core">
+ <div class="inner">J.A.R.V.I.S.</div>
+</div>
+
+<button onclick="start()">START SYSTEM</button>
+
+<div id="response">
+ システム起動をお待ちしています。
+</div>
+
+<div>
+ <input id="message" placeholder="ご用件を入力してください">
+ <button onclick="send()">送信</button>
+</div>
+
+<button onclick="voice()">🎙 音声入力</button>
+
+<footer>
+ JARVIS PROTOTYPE v1.0
+</footer>
+
+<script>
+let active=false;
+
+function start(){
+ active=true;
+ document.getElementById("status").textContent="● SYSTEM ONLINE";
+ document.getElementById("status").style.color="#50ffbd";
+ document.getElementById("response").textContent=
+ "お帰りなさい。JARVISシステムが起動しました。ご用件をどうぞ。";
+}
+
+function send(){
+ if(!active){
+  alert("先にSTART SYSTEMを押してください。");
+  return;
+ }
+ const input=document.getElementById("message");
+ const value=input.value.trim();
+ if(!value)return;
+
+ let answer="ご用件を受け付けました。AI接続機能は現在準備中です。";
+
+ if(value.includes("こんにちは"))
+  answer="こんにちは。何かお手伝いできることはありますか？";
+ if(value.includes("名前"))
+  answer="私はJARVIS。あなた専用のAIアシスタントです。";
+ if(value.includes("時間"))
+  answer="現在の時刻は"+new Date().toLocaleTimeString("ja-JP")+"です。";
+
+ document.getElementById("response").textContent=answer;
+ input.value="";
+}
+
+function voice(){
+ if(!active){
+  alert("先にSTART SYSTEMを押してください。");
+  return;
+ }
+ const Speech=window.SpeechRecognition||
+ window.webkitSpeechRecognition;
+
+ if(!Speech){
+  alert("このブラウザでは音声入力に対応していません。");
+  return;
+ }
+ const rec=new Speech();
+ rec.lang="ja-JP";
+ rec.onresult=(e)=>{
+  document.getElementById("message").value=
+  e.results[0][0].transcript;
+ };
+ rec.start();
+}
+</script>
+
+</body>
+</html>

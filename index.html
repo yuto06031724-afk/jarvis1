@@ -220,7 +220,7 @@ function send(){
   if(!value)return;
 
   let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
-else if(value.includes("予定を削除") || value.includes("予定を消して")){
+  if(value.includes("予定を削除") || value.includes("予定を消して")){
   answer=deleteSchedule(value);
 }
  else if(value.includes("予定を見せて") || value.includes("予定一覧")){

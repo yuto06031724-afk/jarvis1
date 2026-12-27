@@ -177,6 +177,37 @@ function showSchedules(){
   return "登録されている予定です。"+list.map((item,i)=>
     (i+1)+"番、"+new Date(item.date).toLocaleString("ja-JP")+"、"+item.task
   ).join("。");
+}// ===== 予定削除機能 =====
+
+function deleteSchedule(text){
+  const list = loadSchedules();
+
+  if(list.length === 0){
+    return "削除できる予定はありません。";
+  }
+
+  if(text.includes("全部") || text.includes("すべて")){
+    saveSchedules([]);
+    return "すべての予定を削除しました。";
+  }
+
+  const match = text.match(/(\d+)番/);
+
+  if(!match){
+    return "削除する予定の番号を教えてください。例：1番の予定を削除して";
+  }
+
+  const index = Number(match[1]) - 1;
+
+  if(index < 0 || index >= list.length){
+    return "その番号の予定は見つかりません。";
+  }
+
+  const removed = list.splice(index, 1)[0];
+
+  saveSchedules(list);
+
+  return removed.task + "の予定を削除しました。";
 }
 function send(){
   if(!active){
@@ -189,7 +220,9 @@ function send(){
   if(!value)return;
 
   let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
-
+else if(value.includes("予定を削除") || value.includes("予定を消して")){
+  answer=deleteSchedule(value);
+}
  else if(value.includes("予定を見せて") || value.includes("予定一覧")){
     answer=showSchedules();
   }

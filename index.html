@@ -89,6 +89,27 @@ function start(){
  "お帰りなさい。JARVISシステムが起動しました。ご用件をどうぞ。";
 }
 
+function speakText(text){
+  if(!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ja-JP";
+  utterance.rate = 0.9;
+  utterance.pitch = 1.05;
+
+  const voices = window.speechSynthesis.getVoices();
+  const japanese = voices.filter(v => v.lang.startsWith("ja"));
+  const preferred = japanese.find(v =>
+    /kyoko|female|女性/i.test(v.name)
+  ) || japanese[0];
+
+  if(preferred) utterance.voice = preferred;
+
+  window.speechSynthesis.speak(utterance);
+}
+
 function send(){
  if(!active){
   alert("先にSTART SYSTEMを押してください。");
@@ -108,6 +129,7 @@ function send(){
   answer="現在の時刻は"+new Date().toLocaleTimeString("ja-JP")+"です。";
 
  document.getElementById("response").textContent=answer;
+ speakText(answer);
  input.value="";
 }
 

@@ -274,7 +274,7 @@ function send(){
   if(value.includes("予定を削除") || value.includes("予定を消して")){
   answer=deleteSchedule(value);
 }
-  else if(value.includes("予定を変更") || value.includes("予定を変えて")){
+  else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて"))){
   answer=changeSchedule(value);
 }
  else if(value.includes("予定を見せて") || value.includes("予定一覧")){

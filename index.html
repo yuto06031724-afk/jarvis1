@@ -111,28 +111,52 @@ function speakText(text){
 }
 
 function send(){
- if(!active){
-  alert("先にSTART SYSTEMを押してください。");
-  return;
- }
- const input=document.getElementById("message");
- const value=input.value.trim();
- if(!value)return;
+  if(!active){
+    alert("先にSTART SYSTEMを押してください。");
+    return;
+  }
 
- let answer="ご用件を受け付けました。AI接続機能は現在準備中です。";
+  const input=document.getElementById("message");
+  const value=input.value.trim();
+  if(!value)return;
 
- if(value.includes("こんにちは"))
-  answer="こんにちは。何かお手伝いできることはありますか？";
- if(value.includes("名前"))
-  answer="私はJARVIS。あなた専用のAIアシスタントです。";
- if(value.includes("時間"))
-  answer="現在の時刻は"+new Date().toLocaleTimeString("ja-JP")+"です。";
+  let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
 
- document.getElementById("response").textContent=answer;
- speakText(answer);
- input.value="";
+  if(value.includes("こんにちは") || value.includes("おはよう")){
+    answer="こんにちは。JARVISです。本日はどのようなご用件でしょうか？";
+  }
+  else if(value.includes("名前")){
+    answer="私の名前はJARVISです。あなた専用のAIアシスタントです。";
+  }
+  else if(value.includes("時間")){
+    answer="現在の時刻は"+new Date().toLocaleTimeString("ja-JP")+"です。";
+  }
+  else if(value.includes("今日") && value.includes("日付")){
+    answer="今日は"+new Date().toLocaleDateString("ja-JP")+"です。";
+  }
+  else if(value.includes("ありがとう")){
+    answer="どういたしまして。お役に立てて光栄です。";
+  }
+  else if(value.includes("何ができる")){
+    answer="現在は会話、時刻の確認、音声読み上げができます。今後さらに機能を追加していきます。";
+  }
+  else if(value.includes("元気")){
+    answer="システムは正常に稼働しています。いつでもご用件をどうぞ。";
+  }
+  else if(value.includes("さようなら") || value.includes("またね")){
+    answer="承知しました。またいつでもお呼びください。";
+  }
+  else if(value.includes("勉強")){
+    answer="勉強のお手伝いですね。科目や質問を教えてください。";
+  }
+  else if(value.includes("JARVIS")){
+    answer="はい。いつでもお呼びください。";
+  }
+
+  document.getElementById("response").textContent=answer;
+  speakText(answer);
+  input.value="";
 }
-
 function voice(){
  if(!active){
   alert("先にSTART SYSTEMを押してください。");

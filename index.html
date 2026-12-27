@@ -209,6 +209,57 @@ function deleteSchedule(text){
 
   return removed.task + "の予定を削除しました。";
 }
+ // ===== 予定変更機能 =====
+
+function changeSchedule(text){
+  const list = loadSchedules();
+
+  if(list.length === 0){
+    return "変更できる予定がありません。";
+  }
+
+  const number = text.match(/(\d+)番/);
+
+  if(!number){
+    return "変更する予定の番号を教えてください。";
+  }
+
+  const index = Number(number[1]) - 1;
+
+  if(index < 0 || index >= list.length){
+    return "その番号の予定は見つかりません。";
+  }
+
+  const time = text.match(/(午前|午後)?(\d{1,2})時(?:(\d{1,2})分)?/);
+
+  if(!time){
+    return "変更後の時刻を教えてください。";
+  }
+
+  let date = new Date(list[index].date);
+
+  if(text.includes("明後日")){
+    date.setDate(date.getDate() + 2);
+  }else if(text.includes("明日")){
+    date.setDate(date.getDate() + 1);
+  }else if(text.includes("今日")){
+    date = new Date();
+  }
+
+  let hour = Number(time[2]);
+  const minute = Number(time[3] || 0);
+
+  if(time[1] === "午後" && hour < 12) hour += 12;
+  if(time[1] === "午前" && hour === 12) hour = 0;
+
+  date.setHours(hour, minute, 0, 0);
+
+  list[index].date = date.toISOString();
+
+  saveSchedules(list);
+
+  return "予定を変更しました。新しい時刻は"+date.toLocaleString("ja-JP")+"です。";
+}
 function send(){
   if(!active){
     alert("先にSTART SYSTEMを押してください。");
@@ -222,6 +273,9 @@ function send(){
   let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
   if(value.includes("予定を削除") || value.includes("予定を消して")){
   answer=deleteSchedule(value);
+}
+  else if(value.includes("予定を変更") || value.includes("予定を変えて")){
+  answer=changeSchedule(value);
 }
  else if(value.includes("予定を見せて") || value.includes("予定一覧")){
     answer=showSchedules();

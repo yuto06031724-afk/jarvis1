@@ -190,7 +190,7 @@ function send(){
 
   let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
 
-  if(value.includes("予定を見せて") || value.includes("予定一覧")){
+ else if(value.includes("予定を見せて") || value.includes("予定一覧")){
     answer=showSchedules();
   }
   else if(

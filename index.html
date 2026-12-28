@@ -304,29 +304,25 @@ function send(){
   if(!value)return;
 
   let answer="申し訳ありません。まだその質問には対応できません。別の聞き方を試してください。";
-  if(value.includes("予定を削除") || value.includes("予定を消して")){
+
+if(value.includes("予定を削除") || value.includes("予定を消して")){
   answer=deleteSchedule(value);
 }
-  else if(value.includes("予定") && value.includes("から") && value.includes("変更")){
+else if(value.includes("予定") && value.includes("から")){
   answer=changeTask(value);
-} 
-  else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて")) && /(午前|午後)?\d{1,2}時/.test(value)){
+}
+else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて")) && /(午前|午後)?\d{1,2}時/.test(value)){
   answer=changeSchedule(value);
 }
-  else if(value.includes("予定") && (value.includes("内容") || value.includes("名前"))){
-  answer=changeTask(value);
+else if(value.includes("予定を見せて") || value.includes("予定一覧")){
+  answer=showSchedules();
 }
- else if(value.includes("予定を見せて") || value.includes("予定一覧")){
-    answer=showSchedules();
-  }
-  else if(
-    (value.includes("明日") || value.includes("明後日") || value.includes("今日"))
-    && /(午前|午後)?\d{1,2}時/.test(value)
-  ){
-    answer=addSchedule(value);
-  }
-  
-
+else if(
+  (value.includes("明日") || value.includes("明後日") || value.includes("今日"))
+  && /(午前|午後)?\d{1,2}時/.test(value)
+){
+  answer=addSchedule(value);
+}
  else if(value.includes("こんにちは") || value.includes("おはよう")){
     answer="こんにちは。JARVISです。本日はどのようなご用件でしょうか？";
   }

@@ -260,6 +260,39 @@ function changeSchedule(text){
 
   return "予定を変更しました。新しい時刻は"+date.toLocaleString("ja-JP")+"です。";
 }
+ // ===== 予定内容変更機能 =====
+
+function changeTask(text){
+  const list = loadSchedules();
+
+  if(list.length === 0){
+    return "変更できる予定がありません。";
+  }
+
+  const number = text.match(/(\d+)番/);
+
+  if(!number){
+    return "変更する予定の番号を教えてください。";
+  }
+
+  const index = Number(number[1]) - 1;
+
+  if(index < 0 || index >= list.length){
+    return "その番号の予定は見つかりません。";
+  }
+
+  const task = text.match(/から(.+?)に変更/);
+
+  if(!task){
+    return "変更後の予定内容を教えてください。";
+  }
+
+  list[index].task = task[1];
+
+  saveSchedules(list);
+
+  return "予定の内容を"+task[1]+"に変更しました。";
+}
 function send(){
   if(!active){
     alert("先にSTART SYSTEMを押してください。");
@@ -274,8 +307,14 @@ function send(){
   if(value.includes("予定を削除") || value.includes("予定を消して")){
   answer=deleteSchedule(value);
 }
+  else if(value.includes("予定") && value.includes("から") && value.includes("変更")){
+  answer=changeTask(value);
+} 
   else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて"))){
   answer=changeSchedule(value);
+}
+  else if(value.includes("予定") && (value.includes("内容") || value.includes("名前"))){
+  answer=changeTask(value);
 }
  else if(value.includes("予定を見せて") || value.includes("予定一覧")){
     answer=showSchedules();

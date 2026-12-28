@@ -310,7 +310,7 @@ function send(){
   else if(value.includes("予定") && value.includes("から") && value.includes("変更")){
   answer=changeTask(value);
 } 
-  else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて"))){
+  else if(value.includes("予定") && (value.includes("変更") || value.includes("変えて")) && /(午前|午後)?\d{1,2}時/.test(value)){
   answer=changeSchedule(value);
 }
   else if(value.includes("予定") && (value.includes("内容") || value.includes("名前"))){

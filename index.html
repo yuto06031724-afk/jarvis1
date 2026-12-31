@@ -397,6 +397,21 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+async function enableNotifications() {
+  if (!("Notification" in window)) {
+    alert("この環境では通知に対応していません。");
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    alert("JARVISの通知が有効になりました！");
+  } else {
+    alert("通知が許可されませんでした。");
+  }
+}
+
 </script>
 
 </body>

@@ -378,6 +378,18 @@ function voice(){
  };
  rec.start();
 }
+ 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+      console.log("JARVIS Notification System Online");
+    } catch (error) {
+      console.error("Notification Error:", error);
+    }
+  });
+}
+
 </script>
 
 </body>
